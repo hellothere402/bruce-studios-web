@@ -13,20 +13,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bruce Animation Studios</title>
-<meta name="description" content="Bruce Animation Studios produces hand-drawn 2D animation using AI-augmented workflows. Home of Flicker — the AI in-betweening tool for 2D animators. Sydney, Australia.">
-<meta name="keywords" content="hand-drawn animation, 2D animation, animation studio, Sydney animation, AI animation, Flicker, in-betweening, Bruce Animation Studios">
+<meta name="description" content="Bruce Animation Studios makes 2D and generative animation, and original short films. Home of Flicker — the AI in-betweening tool for 2D animators. Sydney, Australia.">
+<meta name="keywords" content="2D animation, generative animation, Reel Racket, animation studio, Sydney animation, AI animation, Flicker, in-betweening, Bruce Animation Studios">
 <meta name="author" content="Bruce Animation Studios">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bruceanimation.com/">
 <meta property="og:title" content="Bruce Animation Studios">
-<meta property="og:description" content="Hand-drawn 2D animation, AI-augmented production.">
+<meta property="og:description" content="2D animation, generative animation, original films.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bruceanimation.com/">
 <meta property="og:site_name" content="Bruce Animation Studios">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Bruce Animation Studios">
-<meta name="twitter:description" content="Hand-drawn 2D animation, AI-augmented production.">
+<meta name="twitter:description" content="2D animation, generative animation, original films.">
 <meta name="theme-color" content="#0a0a0c">
 
 <!-- Favicon -->
@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -47,6 +47,7 @@ html { scroll-behavior: smooth; }
   --gold: #c9a84c;
   --gold-soft: rgba(201,168,76,0.08);
   --dim: #6b6762;
+  --dim-2: #8d8880;
   --border: rgba(255,255,255,0.06);
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Inter', system-ui, sans-serif;
@@ -55,12 +56,23 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--sans);
   background: var(--bg);
-  color: var(--dim);
+  color: var(--dim-2);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* NAV */
+/* Film grain over everything — subtle, ties back to hand-drawn texture */
+body::after {
+  content: ''; position: fixed; inset: -50%; z-index: 200; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  animation: grain 0.6s steps(3) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0,0); } 33% { transform: translate(-2%,1%); } 66% { transform: translate(1%,-2%); } 100% { transform: translate(0,0); }
+}
+
+/* ---------- NAV ---------- */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   padding: 1.5rem 4rem;
@@ -68,541 +80,562 @@ nav {
   transition: all 0.4s;
 }
 nav.scrolled {
-  background: rgba(10,10,12,0.95);
+  background: rgba(10,10,12,0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 1rem 4rem;
 }
 .nav-logo {
-  font-family: var(--serif);
-  font-size: 1.15rem; font-weight: 500;
-  color: var(--white); text-decoration: none;
-  letter-spacing: 0.02em;
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 500;
+  color: var(--white); text-decoration: none; letter-spacing: 0.02em;
+  opacity: 0; transition: opacity 0.4s;
 }
+nav.scrolled .nav-logo { opacity: 1; }
 .nav-logo span { color: var(--gold); }
-.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links { display: flex; gap: 2.75rem; list-style: none; }
 .nav-links a {
-  color: var(--dim); text-decoration: none;
-  font-size: 0.78rem; font-weight: 400;
-  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--dim-2); text-decoration: none;
+  font-size: 0.74rem; font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase;
   transition: color 0.3s;
 }
-.nav-links a:hover { color: var(--white); }
+.nav-links a:hover, .nav-links a.active { color: var(--white); }
 
-/* HERO */
-.hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  justify-content: center; align-items: center;
-  text-align: center;
-  padding: 10rem 2rem 8rem;
+/* ---------- 01 INTRO ---------- */
+.intro {
+  position: relative; height: 100vh; min-height: 640px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; overflow: hidden;
 }
-.hero-name {
-  font-family: var(--serif);
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  font-weight: 400;
-  color: var(--white);
-  letter-spacing: 0.03em;
-  line-height: 1.1;
-  opacity: 0; animation: up 0.8s ease 0.2s both;
+.intro video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+  filter: saturate(0.85) brightness(0.55);
+  transform: scale(1.04);
+  animation: slowzoom 30s ease-out forwards;
 }
-.hero-name span { color: var(--gold); }
-.hero-motto {
-  font-family: var(--serif);
-  font-size: 1.2rem; font-weight: 400;
-  font-style: italic;
-  color: var(--gold);
-  margin-top: 1.5rem;
-  letter-spacing: 0.05em;
-  opacity: 0; animation: up 0.6s ease 0.5s both;
+@keyframes slowzoom { to { transform: scale(1); } }
+.intro::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse at center, rgba(10,10,12,0.15) 0%, rgba(10,10,12,0.75) 75%),
+    linear-gradient(to bottom, rgba(10,10,12,0.5) 0%, transparent 25%, transparent 70%, var(--bg) 100%);
 }
-.hero-line {
-  font-size: 0.95rem; font-weight: 300;
-  color: var(--dim);
-  margin-top: 2rem;
-  max-width: 480px;
-  line-height: 1.7;
-  opacity: 0; animation: up 0.6s ease 0.7s both;
+.intro > *:not(video) { position: relative; z-index: 2; }
+
+.intro h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  color: var(--white); letter-spacing: 0.03em; line-height: 1.02;
 }
-.hero-ctas {
-  display: flex; gap: 1rem; margin-top: 2.5rem;
-  opacity: 0; animation: up 0.6s ease 0.9s both;
+.intro h1 .w { display: inline-block; opacity: 0; transform: translateY(24px); animation: up 1s cubic-bezier(.2,.7,.2,1) both; }
+.intro h1 .w:nth-child(1) { animation-delay: 0.5s; }
+.intro h1 .w:nth-child(2) { animation-delay: 0.7s; color: var(--gold); font-style: italic; }
+.intro h1 .w:nth-child(3) { animation-delay: 0.9s; }
+.intro-sub {
+  margin-top: 1.75rem; font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--white); opacity: 0; animation: fadein 1s ease 1.4s forwards;
 }
+.intro-sub i { color: var(--gold); font-style: normal; margin: 0 0.8rem; }
+.intro-sub span { white-space: nowrap; }
+
+.now-showing {
+  position: absolute !important; left: 4rem; bottom: 3rem;
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--white);
+  opacity: 0; animation: fadein 1s ease 1.8s forwards;
+}
+
+.sound-btn {
+  position: absolute !important; right: 4rem; bottom: 3rem;
+  display: flex; align-items: center; gap: 0.55rem;
+  background: rgba(10,10,12,0.35); border: 1px solid rgba(255,255,255,0.14); color: var(--white);
+  font: 500 0.66rem var(--sans); letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 0.6rem 0.95rem; cursor: pointer; transition: color 0.3s, border-color 0.3s;
+  opacity: 0; animation: fadein 1s ease 1.8s forwards;
+}
+.sound-btn:hover, .sound-btn:focus-visible { color: var(--gold); border-color: var(--gold); outline: none; }
+.sound-btn svg { width: 16px; height: 16px; }
+.sound-btn .ic-on, .sound-btn.on .ic-off { display: none; }
+.sound-btn.on .ic-on { display: block; }
+
+.scroll-cue {
+  position: absolute !important; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 54px; background: linear-gradient(var(--gold), transparent);
+  opacity: 0; animation: fadein 1s ease 2s forwards;
+}
+.scroll-cue::after { content: ''; position: absolute; top: 0; left: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: drop 2s ease-in-out infinite; }
+@keyframes drop { 0% { top: 0; opacity: 1; } 100% { top: 50px; opacity: 0; } }
+
+@keyframes up { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadein { to { opacity: 1; } }
+
+/* ---------- SHARED SECTION CHROME ---------- */
+.chapter {
+  position: relative; padding: 9rem 4rem;
+}
+.chapter-inner { max-width: 1180px; margin: 0 auto; }
 .btn {
-  padding: 0.75rem 2rem;
-  font-family: var(--sans);
-  font-size: 0.78rem; font-weight: 500;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  text-decoration: none; cursor: pointer;
-  transition: all 0.3s; border: none;
+  display: inline-block; padding: 0.8rem 2rem;
+  font: 500 0.74rem var(--sans); letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; transition: all 0.3s; border: none;
 }
 .btn-gold { background: var(--gold); color: var(--bg); }
 .btn-gold:hover { filter: brightness(1.15); transform: translateY(-1px); }
 .btn-gold:disabled { opacity: 0.6; cursor: default; transform: none; filter: none; }
-.btn-ghost { background: transparent; color: var(--white); border: 1px solid var(--border); }
+.btn-ghost { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.14); }
 .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
-@keyframes up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* ---------- 02 OUR WORK ---------- */
+.work { background: linear-gradient(var(--bg), var(--bg-raised) 18%, var(--bg-raised) 82%, var(--bg)); }
 
-/* SECTIONS */
-.sec {
-  padding: 8rem 4rem;
-  max-width: 1100px;
-  margin: 0 auto;
+.work-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 3.5rem; }
+.work-tab {
+  background: none; border: none; cursor: pointer;
+  padding: 1rem 0; margin-right: 3rem; position: relative;
+  font: 400 0.76rem var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim);
+  transition: color 0.3s;
 }
-.sec-wide {
-  padding: 8rem 4rem;
-  max-width: 100%;
-}
-.sec-inner { max-width: 1100px; margin: 0 auto; }
-.sec-label {
-  font-size: 0.7rem; font-weight: 500;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--gold); opacity: 0.7;
-  margin-bottom: 1.25rem;
-}
-.sec-title {
-  font-family: var(--serif);
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-  color: var(--white); font-weight: 400;
-  line-height: 1.2; margin-bottom: 2.5rem;
-}
-.rule { width: 40px; height: 1px; background: var(--gold); opacity: 0.4; margin-bottom: 2.5rem; }
+.work-tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.work-tab.on { color: var(--white); }
+.work-tab.on::after { transform: scaleX(1); }
 
-/* ABOUT */
-.mission-text {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-}
-.mission-text p {
-  font-size: 1rem; line-height: 1.85;
-  font-weight: 300;
-}
+.work-panel { display: none; }
+.work-panel.on { display: block; animation: fadein 0.6s ease both; opacity: 0; }
 
-/* BRUCE INTERP */
-.interp {
-  background: var(--bg-raised);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+/* Flicker panel */
+.flicker-feature {
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: 4rem; align-items: center;
+  margin-bottom: 5rem;
 }
-.interp-header {
-  text-align: center;
-  margin-bottom: 4rem;
+.reel-frame {
+  position: relative; background: #000; border: 1px solid var(--border); padding: 0.85rem;
 }
-.interp-header h2 {
-  font-family: var(--serif);
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
-  color: var(--white); font-weight: 400;
-  line-height: 1.1; margin-bottom: 1rem;
+.reel-frame::before {
+  content: ''; position: absolute; inset: -40px; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.09), transparent 65%);
 }
-.interp-header h2 em {
-  font-style: italic;
-  color: var(--gold);
-}
-.interp-header p {
-  font-size: 1.05rem; font-weight: 300;
-  color: var(--dim); max-width: 550px;
-  margin: 0 auto; line-height: 1.7;
-}
-.interp-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
-  align-items: start;
-}
-.interp-sell h3, .interp-how h3 {
-  font-family: var(--serif);
-  font-size: 1.5rem; color: var(--white);
-  font-weight: 500; margin-bottom: 1.5rem;
-}
-.sell-point { margin-bottom: 1.75rem; }
-.sell-point h4 {
-  font-size: 0.88rem; font-weight: 500;
-  color: var(--white); margin-bottom: 0.35rem;
-}
-.sell-point p {
-  font-size: 0.9rem; line-height: 1.7;
-  font-weight: 300;
-}
-.interp-how p {
-  font-size: 0.92rem; line-height: 1.8;
-  font-weight: 300; margin-bottom: 1.25rem;
-}
-.interp-visual {
-  position: relative;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1rem;
-  margin-top: 1.5rem;
-  overflow: hidden;
-}
-.interp-visual::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, var(--gold-soft) 0%, transparent 70%);
-  pointer-events: none;
-}
-/* FLICKER VIDEO REEL */
-.flicker-reel {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 3px;
-  position: relative;
-  z-index: 1;
-  background: #000;
-}
-.pipeline-caption {
-  text-align: center; margin-top: 1.25rem;
-  font-size: 0.8rem; color: var(--dim);
-  font-weight: 300; position: relative; z-index: 1;
-}
-.pipeline-caption strong { color: var(--gold); font-weight: 500; }
-.interp-cta {
-  text-align: center; margin-top: 3.5rem;
-  padding-top: 2.5rem; border-top: 1px solid var(--border);
-}
-.interp-cta p {
-  font-size: 0.9rem; color: var(--dim);
-  font-weight: 300; margin-bottom: 1.25rem;
-}
+.reel-frame video { position: relative; z-index: 1; display: block; width: 100%; }
+.reel-frame .sprockets { position: absolute; left: 0; right: 0; height: 0.85rem; z-index: 2;
+  background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,0.07) 14px 24px); }
+.reel-frame .sprockets.t { top: 0; } .reel-frame .sprockets.b { bottom: 0; }
+.flicker-copy h3 { font-family: var(--serif); font-size: 2.6rem; font-weight: 400; color: var(--white); line-height: 1; margin-bottom: 0.4rem; }
+.flicker-copy .kicker { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.15rem; margin-bottom: 1.5rem; }
+.flicker-copy p { font-size: 0.94rem; line-height: 1.8; font-weight: 300; margin-bottom: 1.1rem; }
+.flicker-stats { display: flex; gap: 2.5rem; margin: 2rem 0 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
+.flicker-stats div b { display: block; white-space: nowrap; font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--white); }
+.flicker-stats div small { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
 
-/* STUDIO PILLARS */
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-.pillar {
-  padding: 2.5rem;
-  border: 1px solid var(--border);
-  transition: all 0.4s;
-}
-.pillar:hover {
-  border-color: rgba(201,168,76,0.15);
-  background: rgba(201,168,76,0.02);
-}
-.pillar-tag {
-  font-size: 0.65rem; font-weight: 500;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--gold); opacity: 0.6;
-  margin-bottom: 0.75rem;
-}
-.pillar h3 {
-  font-family: var(--serif);
-  font-size: 1.25rem; color: var(--white);
-  font-weight: 500; margin-bottom: 0.75rem;
-}
-.pillar p {
-  font-size: 0.9rem; line-height: 1.75;
-  font-weight: 300;
-}
+.flicker-cta { margin-top: 3.5rem; display: flex; gap: 1rem; align-items: center; }
+.flicker-cta p { margin-right: auto; font-size: 0.9rem; font-weight: 300; }
 
-/* CONTACT */
-.contact { max-width: 700px; }
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 3.5rem; align-items: start;
+/* Shorts panel */
+.short { position: relative; cursor: pointer; }
+.short:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
+.short-poster {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--border);
 }
-.contact-info p {
-  font-size: 0.95rem; line-height: 1.8;
-  font-weight: 300; margin-bottom: 1.5rem;
+.short.lead .short-poster { aspect-ratio: 21 / 9; }
+.short-poster .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform 0.8s cubic-bezier(.2,.7,.2,1); }
+.short:hover .short-poster .art { transform: scale(1.05); }
+.short-poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(10,10,12,0.85)); }
+.play {
+  position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(0.9);
+  width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(232,228,220,0.6);
+  display: grid; place-items: center; opacity: 0; transition: all 0.4s;
+  backdrop-filter: blur(4px); background: rgba(10,10,12,0.3);
 }
-.ct {
-  display: flex; align-items: center; gap: 0.6rem;
-  margin-bottom: 0.5rem; font-size: 0.9rem;
+.play::before { content: ''; border-left: 13px solid var(--white); border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
+.short:hover .play, .short:focus-visible .play { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.short-info { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1rem; }
+.short-info h4 { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--white); }
+.short.lead .short-info h4 { font-size: 1.9rem; }
+.short-info span { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+.short .badge { position: absolute; z-index: 2; left: 1rem; top: 1rem; font: 500 0.58rem var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--bg); background: var(--gold); padding: 0.3rem 0.6rem; }
+
+/* ---------- 03 MISSION ---------- */
+.mission { padding-top: 11rem; padding-bottom: 11rem; overflow: hidden; }
+.mission-bg-word {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-family: var(--serif); font-style: italic; font-weight: 300;
+  font-size: clamp(10rem, 28vw, 26rem); line-height: 1; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(201,168,76,0.07); pointer-events: none; user-select: none;
 }
+.mission .chapter-inner { position: relative; }
+.manifesto {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(2rem, 4.4vw, 3.9rem); line-height: 1.18; color: var(--white);
+  max-width: 1000px;
+}
+.manifesto em { color: var(--gold); font-weight: 400; }
+.manifesto .dim { color: #4b4843; transition: color 1.2s ease; }
+.manifesto.lit .dim { color: var(--white); }
+
+.trinity { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 6rem; border-top: 1px solid var(--border); }
+.trinity div { padding: 2.5rem 2.5rem 0 0; }
+.trinity div + div { padding-left: 2.5rem; border-left: 1px solid var(--border); }
+.trinity h3 { font-family: var(--serif); font-size: 2.1rem; font-weight: 400; color: var(--white); margin-bottom: 0.9rem; }
+.trinity p { font-size: 0.92rem; line-height: 1.8; font-weight: 300; }
+
+/* What's next */
+.sequence { margin-top: 7rem; }
+.sequence-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--white); margin-bottom: 2rem; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.step { padding: 1.75rem 1.5rem; border: 1px solid var(--border); }
+.step-tag { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.75rem; }
+.step h4 { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--white); margin-bottom: 0.5rem; }
+.step p:last-child { font-size: 0.84rem; line-height: 1.65; font-weight: 300; }
+
+.mission-sign { margin-top: 6rem; text-align: center; }
+.mission-sign p { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--white); }
+.mission-sign p span { color: var(--gold); }
+
+/* ---------- 04 CONTACT ---------- */
+.contact { border-top: 1px solid var(--border); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.contact-lede { margin-top: 0.5rem; font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.3; color: var(--white); font-weight: 300; margin-bottom: 2.5rem; }
+.contact-lede em { color: var(--gold); }
+.ct { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.6rem; font-size: 0.9rem; }
 .ct svg { width: 15px; height: 15px; color: var(--gold); flex-shrink: 0; }
-.ct a { color: var(--dim); text-decoration: none; transition: color 0.3s; }
+.ct a { color: var(--dim-2); text-decoration: none; transition: color 0.3s; }
 .ct a:hover { color: var(--gold); }
-.c-form { display: flex; flex-direction: column; gap: 0.9rem; }
-.c-form label {
-  font-size: 0.68rem; font-weight: 500;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--dim); margin-bottom: 0.15rem; display: block;
+.c-form { display: flex; flex-direction: column; gap: 1.1rem; background: var(--bg-raised); border: 1px solid var(--border); padding: 2.5rem; }
+.c-form label { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim-2); margin-bottom: 0.3rem; display: block; }
+.c-form input, .c-form textarea, .c-form select {
+  width: 100%; background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+  padding: 0.75rem 0.9rem; font-family: var(--sans); font-size: 0.9rem; color: var(--white);
+  outline: none; transition: border-color 0.3s; appearance: none; border-radius: 0;
 }
-.c-form input, .c-form textarea {
-  width: 100%; background: rgba(255,255,255,0.02);
-  border: 1px solid var(--border); padding: 0.7rem 0.9rem;
-  font-family: var(--sans); font-size: 0.9rem; color: var(--white);
-  outline: none; transition: border-color 0.3s;
-}
-.c-form input:focus, .c-form textarea:focus { border-color: var(--gold); }
-.c-form textarea { resize: vertical; min-height: 90px; }
-.c-form input::placeholder, .c-form textarea::placeholder { color: var(--dim); opacity: 0.35; }
-/* Honeypot — hidden from people, catches bots */
-.hp-field { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-.form-status { font-size: 0.82rem; font-weight: 300; min-height: 1.1em; margin-top: 0.25rem; }
+.c-form select { color: var(--dim-2); }
+.c-form input:focus, .c-form textarea:focus, .c-form select:focus { border-color: var(--gold); }
+.c-form textarea { resize: vertical; min-height: 120px; }
+.c-form input::placeholder, .c-form textarea::placeholder { color: var(--dim); opacity: 0.6; }
+.c-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { font-size: 0.82rem; font-weight: 300; min-height: 1.1em; }
 
-/* FOOTER */
-footer {
-  padding: 2.5rem 4rem;
-  border-top: 1px solid var(--border);
-  display: flex; justify-content: space-between; align-items: center;
-}
-.f-left { display: flex; flex-direction: column; gap: 0.35rem; }
-.f-logo {
-  font-family: var(--serif);
-  font-size: 0.95rem; color: var(--white); font-weight: 500;
-}
+/* ---------- FOOTER ---------- */
+footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.f-logo { font-family: var(--serif); font-size: 0.95rem; color: var(--white); font-weight: 500; }
 .f-logo span { color: var(--gold); }
-.f-copy { font-size: 0.7rem; color: var(--dim); opacity: 0.4; }
-.f-socials { display: flex; gap: 1.25rem; align-items: center; }
-.f-socials a {
-  color: var(--dim); transition: color 0.3s;
-  display: flex; align-items: center;
-}
+.f-copy { font-size: 0.7rem; color: var(--dim); margin-top: 0.35rem; }
+.f-socials { display: flex; gap: 1.25rem; }
+.f-socials a { color: var(--dim); transition: color 0.3s; display: flex; }
 .f-socials a:hover { color: var(--gold); }
 .f-socials svg { width: 18px; height: 18px; }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  nav { padding: 1.25rem 1.5rem; }
-  nav.scrolled { padding: 0.85rem 1.5rem; }
-  .nav-links { display: none; }
-  .sec, .sec-wide { padding: 5rem 1.5rem; }
-  .mission-text { grid-template-columns: 1fr; gap: 1.5rem; }
-  .interp-layout { grid-template-columns: 1fr; gap: 3rem; }
-  .pillars-grid { grid-template-columns: 1fr; }
-  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero-ctas { flex-direction: column; align-items: center; }
-  footer { flex-direction: column; gap: 1.25rem; text-align: center; }
-  .f-left { align-items: center; }
+/* ---------- LIGHTBOX ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(5,5,7,0.94); display: none; place-items: center; padding: 4rem; }
+.lightbox.on { display: grid; animation: fadein 0.3s both; opacity: 0; }
+.lightbox video { max-width: 100%; max-height: 80vh; border: 1px solid var(--border); background: #000; }
+.lightbox button { position: absolute; top: 2rem; right: 2.5rem; background: none; border: none; color: var(--white); font: 300 2rem var(--serif); cursor: pointer; }
+.lightbox p { margin-top: 1rem; text-align: center; font-family: var(--serif); font-size: 1.2rem; color: var(--white); }
+
+/* ---------- REVEAL ---------- */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1); }
+.rv.vis { opacity: 1; transform: none; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  nav, nav.scrolled { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.25rem; }
+  .nav-logo { display: none; }
+  .chapter { padding: 6rem 1.5rem; }
+  .now-showing { left: 1.5rem; }
+  .sound-btn { right: 1.5rem; }
+  .intro-sub { letter-spacing: 0.2em; line-height: 2; padding: 0 1rem; }
+  .now-showing { left: 1.5rem; bottom: 6rem; }
+  .flicker-feature, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .short.lead .short-poster { aspect-ratio: 16/9; }
+  .trinity { grid-template-columns: 1fr; }
+  .trinity div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--border); }
+  .steps { grid-template-columns: 1fr; }
+  .flicker-cta { flex-wrap: wrap; }
+  .c-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1.25rem; text-align: center; padding: 2rem 1.5rem; }
 }
-
-.rv { opacity: 0; transform: translateY(25px); transition: all 0.6s ease; }
-.rv.vis { opacity: 1; transform: translateY(0); }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
+  .intro h1 .w, .intro-sub, .now-showing, .sound-btn, .scroll-cue { opacity: 1; transform: none; }
   .rv { opacity: 1; transform: none; transition: none; }
-  .hero-name, .hero-line, .hero-ctas { animation: none; opacity: 1; }
 }
 </style>
 </head>
 <body>
 
 <nav id="nav">
-  <a href="#" class="nav-logo">Bruce <span>Animation</span> Studios</a>
+  <a href="#intro" class="nav-logo">Bruce <span>Animation</span> Studios</a>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#interp">Flicker</a></li>
-    <li><a href="#studio">The Studio</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#mission">Mission</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
-<section class="hero">
-  <h1 class="hero-name">Bruce <span>Animation</span> Studios</h1>
-  <p class="hero-line">Hand-drawn animation. AI augmented workflows. Original stories.</p>
-  <div class="hero-ctas">
-    <a href="#interp" class="btn btn-gold">Discover Flicker</a>
-    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
-  </div>
+<!-- ======================= 01 · INTRO ======================= -->
+<section class="intro" id="intro">
+  <video id="introVideo" autoplay muted loop playsinline preload="auto" poster="/media/reel-racket-poster.jpg">
+    <source src="/media/reel-racket-bg.mp4" type="video/mp4">
+  </video>
+
+  <h1><span class="w">Bruce</span> <span class="w">Animation</span> <span class="w">Studios</span></h1>
+  <p class="intro-sub"><span>2D Animation</span><i>·</i><span>Generative Animation</span><i>·</i><span>Original</span></p>
+
+  <p class="now-showing">Reel Racket</p>
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">
+    <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+    <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <span>Sound off</span>
+  </button>
+  <div class="scroll-cue" aria-hidden="true"></div>
 </section>
 
-<section class="sec" id="about">
-  <div class="rv">
-    <p class="sec-label">About</p>
-    <h2 class="sec-title">Every major studio abandoned hand-drawn animation.<br>We're building the one that didn't.</h2>
-    <div class="rule"></div>
-  </div>
-  <div class="mission-text rv">
-    <p>Bruce Animation Studios exists at the intersection of traditional craft and modern AI. We produce hand-drawn 2D animation using tools we build ourselves that compress production timelines by orders of magnitude without replacing the artist at the centre of the process.</p>
-    <p>The long-term vision extends beyond traditional media: original IP, AI entities, and technology that brings animated worlds into physical space. But it all starts with the pencil.</p>
-  </div>
-</section>
-
-<section class="sec-wide interp" id="interp">
-  <div class="sec-inner">
-    <div class="interp-header rv">
-      <h2>Flicker</h2>
-      <p>The AI in-betweening tool built for 2D animators. Draw less, animate more.</p>
+<!-- ======================= 02 · OUR WORK ======================= -->
+<section class="chapter work" id="work">
+  <div class="chapter-inner">
+    <div class="work-tabs rv" role="tablist">
+      <button class="work-tab on" data-panel="flicker" role="tab" aria-selected="true" aria-controls="panel-flicker">Flicker</button>
+      <button class="work-tab" data-panel="shorts" role="tab" aria-selected="false" aria-controls="panel-shorts">Shorts</button>
     </div>
-    <div class="interp-layout">
-      <div class="interp-sell rv">
-        <h3>Why animators want this</h3>
-        <div class="sell-point">
-          <h4>Spend your time on the art, not the mechancials</h4>
-          <p>In-betweening is one of the most time-consuming part of hand-drawn animation. Flicker handles it so you can focus on key poses, timing, and character acting. The parts that actually matter.</p>
-        </div>
-        <div class="sell-point">
-          <h4>Your line quality, preserved</h4>
-          <p>Purpose-built for pencil line art, not repurposed from live-action video tools. Flicker understands hand-drawn strokes and maintains the aesthetic that makes 2D feel alive.</p>
-        </div>
-        <div class="sell-point">
-          <h4>Go from freelancer to one-person studio</h4>
-          <p>The economics of hand-drawn animation have locked independent animators out of serious production for decades. Flicker changes the equation. Produce broadcast-quality work without a team of twenty.</p>
-        </div>
-        <div class="sell-point">
-          <h4>Built by animators, for animators</h4>
-          <p>Developed inside a working animation studio and tested against real production workflows. Not an AI demo, but a production tool.</p>
-        </div>
-      </div>
-      <div class="interp-how rv">
-        <h3>How it works</h3>
-        <p>You draw the key poses. Flicker generates the in-between frames using AI models trained specifically for 2D animation. The output preserves your hand-drawn line quality and ready for your pipeline.</p>
-        <p>Traditional production requires 8–16 in-between drawings for every second of animation. Flicker generates them automatically, cutting the most labour-intensive stage of 2D production from weeks to hours.</p>
-        <div class="interp-visual">
-          <video class="flicker-reel" autoplay muted loop playsinline preload="metadata">
-            <source src="/Video Project 6 2.mp4" type="video/mp4">
-            <source src="/Video Project 6 2.mp4" type="video/webm">
+
+    <!-- FLICKER PANEL -->
+    <div class="work-panel on" id="panel-flicker" role="tabpanel">
+      <div class="flicker-feature">
+        <div class="reel-frame rv">
+          <div class="sprockets t"></div>
+          <video autoplay muted loop playsinline preload="metadata">
+            <source src="/Video%20Project%206%202.mp4" type="video/mp4">
           </video>
-          <p class="pipeline-caption">Flicker in action — <strong>key poses in, in-betweens out</strong></p>
+          <div class="sprockets b"></div>
+        </div>
+        <div class="flicker-copy rv">
+          <h3>Flicker</h3>
+          <p class="kicker">AI in-betweening for 2D animators.</p>
+          <p>You draw the key poses. Flicker generates the frames in between, using models trained specifically on hand-drawn line art, so your line quality comes through intact.</p>
+          <p>Traditional production needs 8–16 in-between drawings for every second of animation. Flicker takes that stage from weeks to hours.</p>
+          <div class="flicker-stats">
+            <div><b>8–16</b><small>frames / sec generated</small></div>
+            <div><b>Weeks → hrs</b></div>
+          </div>
         </div>
       </div>
+
+      <div class="flicker-cta rv">
+        <p>Flicker is being developed as a standalone product. See demos and get access.</p>
+        <a href="https://flicker.bruceanimation.com" target="_blank" rel="noopener" class="btn btn-gold">Visit Flicker →</a>
+      </div>
     </div>
-    <div class="interp-cta rv">
-      <p>Flicker is being developed as a standalone product. Learn more, see demos, and get early access.</p>
-      <a href="https://flicker.bruceanimation.com" target="_blank" class="btn btn-gold">Visit Flicker →</a>
+
+    <!-- SHORTS PANEL -->
+    <div class="work-panel" id="panel-shorts" role="tabpanel">
+      <div class="short lead" data-video="/media/reel-racket.mp4" data-title="Reel Racket" role="button" tabindex="0" aria-label="Play Reel Racket">
+        <div class="short-poster">
+          <span class="badge">Latest</span>
+          <img class="art" src="/media/reel-racket-poster.jpg" alt="Reel Racket: a determined cartoon rabbit glaring at the keys of a grand piano" loading="lazy">
+          <div class="play"></div>
+        </div>
+        <div class="short-info"><h4>Reel Racket</h4><span>2026</span></div>
+      </div>
+      <div class="flicker-cta">
+        <p>More content in production. Follow along on Linkedin, Instagram, or Facebook for works in progress.</p>
+        <a href="https://www.instagram.com/bruceanimationstudios/" target="_blank" rel="noopener" class="btn btn-ghost">Follow the studio</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="studio">
-  <div class="rv">
-    <p class="sec-label">The Studio</p>
-    <h2 class="sec-title">What we're building</h2>
-    <div class="rule"></div>
-  </div>
-  <div class="pillars-grid">
-    <div class="pillar rv">
-      <p class="pillar-tag">Technology</p>
-      <h3>AI Animation Tools</h3>
-      <p>Flicker is the first product but not the last. We're building a suite of AI tools designed specifically for the 2D hand-drawn pipeline. Tools that serve the artist, not replace them.</p>
+<!-- ======================= 03 · MISSION ======================= -->
+<section class="chapter mission" id="mission">
+  <div class="mission-bg-word" aria-hidden="true">possibility</div>
+  <div class="chapter-inner">
+    <p class="manifesto rv" id="manifesto">
+      Everything we've made so far is <em>the first frame.</em>
+      <span class="dim">We're building toward a new generation of expression, where artists and technology work together and animation isn't limited,</span>
+    </p>
+
+    <div class="trinity">
+      <div class="rv">
+        <h3>Expression</h3>
+        <p>Animation is one of the most personal art forms there is. We protect the artist's line and their voice, and make room for more people to be heard.</p>
+      </div>
+      <div class="rv">
+        <h3>Technology</h3>
+        <p>We build tools that serve the artist and never replace them. They're tested on our own productions first, then put in the hands of every artist who wants them.</p>
+      </div>
+      <div class="rv">
+        <h3>Possibility</h3>
+        <p>When the cost of making something drops, the number of stories that can be told goes up. We want the next generation to start out with more possible than the last.</p>
+      </div>
     </div>
-    <div class="pillar rv">
-      <p class="pillar-tag">Production</p>
-      <h3>Original Animated Works</h3>
-      <p>Short films, series, and features all hand-drawn and studio-owned. We're building a catalogue of original IP developed in-house and designed to reach audiences through distributors, and direct release.</p>
+
+    <div class="sequence">
+      <h3 class="sequence-title rv">What we've built, and what's next</h3>
+      <div class="steps">
+        <div class="step rv"><p class="step-tag">Done</p><h4>Hand-drawn studio</h4><p>A 2D animation studio built on traditional craft.</p></div>
+        <div class="step rv"><p class="step-tag">Done</p><h4>Flicker</h4><p>Our first tool: AI in-betweening for 2D animators.</p></div>
+        <div class="step rv"><p class="step-tag">Done</p><h4>Reel Racket</h4><p>Our first original short.</p></div>
+        <div class="step rv"><p class="step-tag">Next</p><h4>More tools and films</h4><p>A full suite of AI tools for 2D production, plus series and features.</p></div>
+        <div class="step rv"><p class="step-tag">Future</p><h4>Beyond the screen</h4><p>Characters as AI entities, and animated worlds brought into physical space through robotics.</p></div>
+      </div>
     </div>
-    <div class="pillar rv">
-      <p class="pillar-tag">Future</p>
-      <h3>Beyond the Screen</h3>
-      <p>Characters that exist as AI entities, Robotics that bring animated worlds into physical space, and so much more. The long-term trajectory converges animation, AI, and robotics into something the industry hasn't seen.</p>
+
+    <div class="mission-sign rv">
+      <p>This is only the start of what <span>animation</span> can be.</p>
     </div>
   </div>
 </section>
 
-<section class="sec contact" id="contact">
-  <div class="rv">
-    <p class="sec-label">Contact</p>
-    <h2 class="sec-title">Let's talk</h2>
-    <div class="rule"></div>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-info rv">
-      <p>Animators, investors, collaborators if you're interested in what we're building, reach out.</p>
-      <div class="ct">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-        <a href="mailto:archiejohnbruce@outlook.com">archiejohnbruce@outlook.com</a>
+<!-- ======================= 04 · CONTACT ======================= -->
+<section class="chapter contact" id="contact">
+  <div class="chapter-inner">
+    <div class="contact-grid">
+      <div class="rv">
+        <p class="contact-lede">Animators, investors, collaborators: if you care about <em>what animation could become,</em> we'd like to hear from you.</p>
+        <div class="ct">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          <a href="mailto:archiejohnbruce@outlook.com">archiejohnbruce@outlook.com</a>
+        </div>
+        <div class="ct">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          <span>Sydney, Australia</span>
+        </div>
       </div>
-      <div class="ct">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-        <span>Sydney, Australia</span>
-      </div>
+      <form class="c-form rv" onsubmit="handleSubmit(event)">
+        <div class="c-row">
+          <div><label for="name">Name</label><input type="text" id="name" placeholder="Your name" required></div>
+          <div><label for="email">Email</label><input type="email" id="email" placeholder="you@example.com" required></div>
+        </div>
+        <div><label for="topic">I'm reaching out as</label>
+          <select id="topic"><option>An animator</option><option>An investor</option><option>A collaborator</option><option>Something else</option></select>
+        </div>
+        <div><label for="message">Message</label><textarea id="message" placeholder="What's on your mind?" required></textarea></div>
+        <div class="hp-field" aria-hidden="true"><label for="company">Company</label><input type="text" id="company" name="company" tabindex="-1" autocomplete="off"></div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn btn-gold" style="align-self:flex-start">Send message</button>
+      </form>
     </div>
-    <form class="c-form rv" onsubmit="handleSubmit(event)">
-      <div><label for="name">Name</label><input type="text" id="name" placeholder="Your name" required></div>
-      <div><label for="email">Email</label><input type="email" id="email" placeholder="you@example.com" required></div>
-      <div><label for="message">Message</label><textarea id="message" placeholder="What's on your mind?" required></textarea></div>
-      <!-- Honeypot: real people never see or fill this; bots do. -->
-      <div class="hp-field" aria-hidden="true">
-        <label for="company">Company</label>
-        <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
-      </div>
-      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      <button type="submit" class="btn btn-gold" style="align-self:flex-start;margin-top:0.25rem">Send</button>
-    </form>
   </div>
 </section>
 
 <footer>
-  <div class="f-left">
+  <div>
     <div class="f-logo">Bruce <span>Animation</span> Studios</div>
     <p class="f-copy">&copy; 2026 Bruce Animation Studios. Sydney, Australia.</p>
   </div>
   <div class="f-socials">
-    <a href="https://linkedin.com/company/bruce-animation-studios" target="_blank" aria-label="LinkedIn">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-    </a>
-    <a href="https://www.instagram.com/bruceanimationstudios/" target="_blank" aria-label="Instagram">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-    </a>
-    <a href="https://www.facebook.com/profile.php?id=61589412260800" target="_blank" aria-label="Facebook">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-    </a>
+    <a href="https://linkedin.com/company/bruce-animation-studios" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    <a href="https://www.instagram.com/bruceanimationstudios/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61589412260800" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player">
+  <button aria-label="Close" id="lbClose">×</button>
+  <div><video id="lbVideo" controls playsinline poster="/media/reel-racket-poster.jpg"></video><p id="lbTitle"></p></div>
+</div>
+
 <script>
 const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.6));
 
+// Reveal on scroll
 const obs = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {
-    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('vis'), i * 80); obs.unobserve(e.target); }
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('vis'), i * 90); obs.unobserve(e.target); }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.12 });
 document.querySelectorAll('.rv').forEach(el => obs.observe(el));
 
+// Mission manifesto "lights up" as it enters view
+const man = document.getElementById('manifesto');
+new IntersectionObserver(([e]) => { if (e.isIntersecting) setTimeout(() => man.classList.add('lit'), 500); }, { threshold: 0.6 }).observe(man);
+
+// Active nav link
+const links = document.querySelectorAll('.nav-links a');
+['intro','work','mission','contact'].forEach(id => {
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  }, { rootMargin: '-45% 0px -50% 0px' }).observe(document.getElementById(id));
+});
+
+// Work tabs
+function showPanel(name) {
+  document.querySelectorAll('.work-tab').forEach(t => {
+    const on = t.dataset.panel === name;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', on);
+  });
+  document.querySelectorAll('.work-panel').forEach(p => {
+    const on = p.id === 'panel-' + name;
+    p.classList.toggle('on', on);
+    if (on) p.querySelectorAll('.rv').forEach(el => el.classList.add('vis'));
+  });
+}
+document.querySelectorAll('.work-tab').forEach(t => t.addEventListener('click', () => showPanel(t.dataset.panel)));
+
+// Intro sound toggle
+const introVideo = document.getElementById('introVideo'), soundBtn = document.getElementById('soundBtn');
+function setIntroSound(on) {
+  introVideo.muted = !on;
+  if (on) introVideo.play().catch(() => {});
+  soundBtn.classList.toggle('on', on);
+  soundBtn.setAttribute('aria-pressed', on);
+  soundBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+  soundBtn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
+}
+soundBtn.addEventListener('click', () => setIntroSound(introVideo.muted));
+// Mute the intro once it scrolls out of view so it doesn't play under the rest of the page
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && !introVideo.muted) setIntroSound(false); }, { threshold: 0.15 })
+  .observe(document.getElementById('intro'));
+
+// Lightbox for shorts
+const lb = document.getElementById('lightbox'), lbv = document.getElementById('lbVideo'), lbClose = document.getElementById('lbClose');
+let lastFocus = null;
+function openLb(el) {
+  lastFocus = el;
+  lbv.src = el.dataset.video; document.getElementById('lbTitle').textContent = el.dataset.title;
+  if (!introVideo.muted) setIntroSound(false);
+  lb.classList.add('on'); document.body.style.overflow = 'hidden';
+  lbClose.focus();
+  lbv.play().catch(() => {}); // autoplay can be blocked; controls are still there
+}
+document.querySelectorAll('.short').forEach(el => {
+  el.addEventListener('click', () => openLb(el));
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(el); } });
+});
+function closeLb() {
+  if (!lb.classList.contains('on')) return;
+  lb.classList.remove('on'); document.body.style.overflow = '';
+  lbv.pause(); lbv.removeAttribute('src'); lbv.load();
+  if (lastFocus) lastFocus.focus();
+}
+lbClose.addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+// Contact form — same Netlify function as the live site
 async function handleSubmit(e) {
   e.preventDefault();
-  const form = e.target;
-  const btn = form.querySelector('button');
-  const status = document.getElementById('formStatus');
-  const original = btn.textContent;
-
-  btn.disabled = true;
-  btn.textContent = 'Sending…';
-  status.textContent = '';
-  status.style.color = '';
-
+  const form = e.target, btn = form.querySelector('button'), status = document.getElementById('formStatus'), original = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = ''; status.style.color = '';
   const payload = {
     name: form.querySelector('#name').value,
     email: form.querySelector('#email').value,
-    message: form.querySelector('#message').value,
-    company: form.querySelector('#company').value // honeypot
+    message: '[' + form.querySelector('#topic').value + '] ' + form.querySelector('#message').value,
+    company: form.querySelector('#company').value
   };
-
   try {
-    const res = await fetch('/.netlify/functions/send-contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new Error(body.error || `Request failed (${res.status})`);
-    }
-
-    btn.textContent = 'Sent ✓';
-    btn.style.background = '#4eca5c'; btn.style.color = '#0a0a0c';
-    status.textContent = 'Thanks — your message is on its way.';
-    status.style.color = '#4eca5c';
+    const res = await fetch('/.netlify/functions/send-contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!res.ok) { const body = await res.json().catch(() => ({})); throw new Error(body.error || `Request failed (${res.status})`); }
+    btn.textContent = 'Sent ✓'; btn.style.background = '#4eca5c';
+    status.textContent = 'Thanks — your message is on its way.'; status.style.color = '#4eca5c';
     form.reset();
   } catch (err) {
-    btn.textContent = 'Send';
-    btn.disabled = false;
-    status.textContent = (err && err.message)
-      ? err.message
-      : 'Something went wrong. Please email archiejohnbruce@outlook.com directly.';
-    status.style.color = '#d9534f';
-    return;
+    btn.textContent = original; btn.disabled = false;
+    status.textContent = (err && err.message) ? err.message : 'Something went wrong. Please email archiejohnbruce@outlook.com directly.';
+    status.style.color = '#d9534f'; return;
   }
-
-  setTimeout(() => {
-    btn.textContent = original;
-    btn.style.background = ''; btn.style.color = '';
-    btn.disabled = false;
-    status.textContent = '';
-  }, 4000);
+  setTimeout(() => { btn.textContent = original; btn.style.background = ''; btn.disabled = false; status.textContent = ''; }, 4000);
 }
 </script>
 </body>
