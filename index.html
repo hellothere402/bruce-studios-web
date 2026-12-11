@@ -254,12 +254,6 @@ nav.scrolled .nav-logo { opacity: 1; }
 
 /* ---------- 03 MISSION ---------- */
 .mission { padding-top: 11rem; padding-bottom: 11rem; overflow: hidden; }
-.mission-bg-word {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  font-family: var(--serif); font-style: italic; font-weight: 300;
-  font-size: clamp(10rem, 28vw, 26rem); line-height: 1; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1px rgba(201,168,76,0.07); pointer-events: none; user-select: none;
-}
 .mission .chapter-inner { position: relative; }
 .manifesto {
   font-family: var(--serif); font-weight: 300;
@@ -270,27 +264,73 @@ nav.scrolled .nav-logo { opacity: 1; }
 .manifesto .dim { color: #4b4843; transition: color 1.2s ease; }
 .manifesto.lit .dim { color: var(--white); }
 
-.trinity { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 6rem; border-top: 1px solid var(--border); }
-.trinity div { padding: 2.5rem 2.5rem 0 0; }
-.trinity div + div { padding-left: 2.5rem; border-left: 1px solid var(--border); }
-.trinity h3 { font-family: var(--serif); font-size: 2.1rem; font-weight: 400; color: var(--white); margin-bottom: 0.9rem; }
-.trinity p { font-size: 0.92rem; line-height: 1.8; font-weight: 300; }
+/* Expression / Technology / Possibility: text on one side, a film card on the
+   other, alternating left and right and bleeding off the edge of the page */
+.trinity { display: flex; flex-direction: column; gap: 7rem; margin-top: 8rem; }
+.pillar { display: grid; grid-template-columns: 5fr 6fr; gap: 5rem; align-items: center; }
+.pillar:nth-child(even) { grid-template-columns: 6fr 5fr; }
+.pillar:nth-child(even) .pillar-copy { order: 2; }
+.pillar-copy { max-width: 440px; }
+.pillar:nth-child(even) .pillar-copy { justify-self: end; }
+.pillar-copy h3 { font-family: var(--serif); font-size: clamp(2.2rem, 3.4vw, 3rem); font-weight: 400; color: var(--white); margin-bottom: 1rem; }
+.pillar-copy h3::after { content: ''; display: block; width: 36px; height: 1px; background: var(--gold); opacity: 0.6; margin-top: 1rem; }
+.pillar-copy p { font-size: 0.98rem; line-height: 1.85; font-weight: 300; }
 
 /* What's next */
-.sequence { margin-top: 7rem; }
-.sequence-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--white); margin-bottom: 2rem; }
-.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-.step { padding: 1.75rem 1.5rem; border: 1px solid var(--border); }
-.step-tag { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.75rem; }
-.step h4 { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--white); margin-bottom: 0.5rem; }
-.step p:last-child { font-size: 0.84rem; line-height: 1.65; font-weight: 300; }
+/* ---------- "What we've built": one slow sentence ---------- */
+.seq { margin-top: 10rem; }
+.seq-sign { text-wrap: balance; font-family: var(--serif); font-style: italic; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.25; color: var(--white); }
+.seq-sign span { color: var(--gold); }
 
-.mission-sign { margin-top: 6rem; text-align: center; }
-.mission-sign p { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--white); }
-.mission-sign p span { color: var(--gold); }
+/* Each line has a tiny clip from our work set into it */
+.pics { font-family: var(--serif); font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.5; color: var(--white); }
+.pics .pl { display: block; }
+.pic { display: inline-block; width: 3.4em; height: 1.1em; border-radius: 999px; overflow: hidden; vertical-align: -0.18em;
+  margin: 0 0.12em; border: 1px solid rgba(201,168,76,0.4); background: #111; }
+.pic img, .pic video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pl-next { color: var(--mid, #9a958b); margin-top: 0.4em; }
+/* "Next....." the dots appear one at a time, then start again */
+.dots i { font-style: normal; opacity: 0; animation: dot 5s infinite; }
+.dots i:nth-child(2) { animation-delay: .5s; } .dots i:nth-child(3) { animation-delay: 1s; }
+.dots i:nth-child(4) { animation-delay: 1.5s; } .dots i:nth-child(5) { animation-delay: 2s; }
+@keyframes dot { 0% { opacity: 0; } 8%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.seq .seq-sign { margin-top: 9rem; text-align: center; }
+
 
 /* ---------- 04 CONTACT ---------- */
-.contact { border-top: 1px solid var(--border); }
+.contact { border-top: 1px solid var(--border); overflow: hidden; }
+
+/* ---------- FILM CARDS (mission pillars + contact form) ----------
+   Stills and silent loops from our films, set to the side of the copy:
+   tilted, with a second card stacked behind, fading in toward the text. */
+.text-card {
+  position: relative; margin: 0; pointer-events: none;
+  transform: translate3d(0, var(--py, 0px), 0) rotate(var(--r));
+  opacity: 0; transition: opacity 1.4s ease;
+}
+.text-card.shown { opacity: 0.6; }
+.text-card::before {                     /* the card stacked behind */
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 4px;
+  background: rgba(255,255,255,0.025);
+  transform: rotate(calc(var(--r) * -1.6)) translate(calc(var(--r) * 4px), 14px);
+}
+.text-card img, .text-card video {
+  display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover;
+  border: 7px solid #d9d4ca; border-radius: 4px; background: #d9d4ca;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+}
+/* Pillar cards bleed off the page edge on their side and fade toward the text */
+.pillar-card { margin-right: -12vw; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 35%); mask-image: linear-gradient(to right, transparent 0, #000 35%); }
+.pillar:nth-child(even) .pillar-card { margin-right: 0; margin-left: -12vw; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 35%); mask-image: linear-gradient(to left, transparent 0, #000 35%); }
+/* Contact: one card tucked behind the form, peeking out at the top and right */
+.form-wrap { position: relative; isolation: isolate; }
+.form-card { position: absolute; z-index: -1; top: -6rem; right: -13vw; width: 92%; }
+.form-card.shown { opacity: 0.5; }
+/* Dark halo behind text and solid card backs so lines behind never fight the copy */
+.mission .chapter-inner, .contact .chapter-inner { text-shadow: 0 0 14px #0a0a0c, 0 0 4px #0a0a0c; }
+.c-form { position: relative; z-index: 1;
+}
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
 .contact-lede { margin-top: 0.5rem; font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.3; color: var(--white); font-weight: 300; margin-bottom: 2.5rem; }
 .contact-lede em { color: var(--gold); }
@@ -370,21 +410,21 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
 
   /* Mission */
   .manifesto { font-size: 1.75rem; line-height: 1.25; }
-  .trinity { grid-template-columns: 1fr; margin-top: 3.5rem; }
-  .trinity div { padding: 1.75rem 0; }
-  .trinity div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--border); }
-  .trinity h3 { font-size: 1.7rem; margin-bottom: 0.6rem; }
-  .sequence { margin-top: 3.5rem; }
-  .sequence-title { font-size: 1.4rem; margin-bottom: 1.25rem; }
-  /* Swipeable row instead of five stacked cards */
-  .steps {
-    display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -1.5rem; padding: 0 1.5rem 0.75rem; scrollbar-width: none;
-  }
-  .steps::-webkit-scrollbar { display: none; }
-  .step { flex: 0 0 72%; scroll-snap-align: start; padding: 1.4rem 1.25rem; }
-  .mission-sign { margin-top: 3.5rem; }
-  .mission-bg-word { font-size: 9rem; }
+  .trinity { gap: 4rem; margin-top: 4rem; }
+  .pillar, .pillar:nth-child(even) { grid-template-columns: 1fr; gap: 1.75rem; }
+  .pillar:nth-child(even) .pillar-copy { order: 0; justify-self: start; }
+  .pillar-copy h3 { font-size: 1.9rem; }
+  .pillar-card, .pillar:nth-child(even) .pillar-card { width: 82%; }
+  .pillar-card { justify-self: end; margin-right: -1.5rem; }
+  .pillar:nth-child(even) .pillar-card { justify-self: start; margin-left: -1.5rem; }
+  .seq { margin-top: 5rem; }
+  .pics { font-size: 1.5rem; line-height: 1.8; } .pics .pl { white-space: nowrap; }
+  .pic { width: 2.7em; }
+  .seq .seq-sign { margin-top: 5rem; font-size: 1.6rem; }
+
+  .form-card { top: -2.5rem; right: -2.5rem; width: 70%; }
+  .text-card.shown { opacity: 0.5; }
+  .form-card.shown { opacity: 0.4; }
 
   /* Contact */
   .contact-grid { grid-template-columns: 1fr; gap: 2.25rem; }
@@ -401,10 +441,12 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
   footer { flex-direction: column; gap: 1.25rem; text-align: center; padding: 2rem 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .dots i { animation: none; opacity: 1; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; }
   .intro h1 .w, .intro-sub, .now-showing, .sound-btn, .scroll-cue { opacity: 1; transform: none; }
   .rv { opacity: 1; transform: none; transition: none; }
+  .text-card { transition: none; }
 }
 </style>
 </head>
@@ -493,41 +535,44 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
 
 <!-- ======================= 03 · MISSION ======================= -->
 <section class="chapter mission" id="mission">
-  <div class="mission-bg-word" aria-hidden="true">possibility</div>
   <div class="chapter-inner">
     <p class="manifesto rv" id="manifesto">
-      Everything we've made so far is <em>the first frame.</em>
+      Everything we've made so far is <em>just the start.</em>
       <span class="dim">We're building toward a new generation of expression, where artists and technology work together and animation isn't limited.</span>
     </p>
 
     <div class="trinity">
-      <div class="rv">
-        <h3>Expression</h3>
-        <p>Animation is one of the most personal art forms there is. We protect the artist's line and their voice, and make room for more people to be heard.</p>
-      </div>
-      <div class="rv">
-        <h3>Technology</h3>
-        <p>We build tools that serve the artist and never replace them. They're tested on our own productions first, then put in the hands of every artist who wants them.</p>
-      </div>
-      <div class="rv">
-        <h3>Possibility</h3>
-        <p>When the cost of making something drops, the number of stories that can be told goes up. We want the next generation to start out with more possible than the last.</p>
-      </div>
+      <article class="pillar">
+        <div class="pillar-copy rv">
+          <h3>Expression</h3>
+          <p>Animation is one of the most personal art forms there is. We protect the artist's line and their voice, and make room for more people to be heard.</p>
+        </div>
+        <figure class="text-card pillar-card" aria-hidden="true" style="--r:3deg;--d:0.06"><img src="/media/bg/piano-sitting.jpg" alt="" loading="lazy" decoding="async"></figure>
+      </article>
+      <article class="pillar">
+        <div class="pillar-copy rv">
+          <h3>Technology</h3>
+          <p>We build tools that serve the artist and never replace them. They're tested on our own productions first, then put in the hands of every artist who wants them.</p>
+        </div>
+        <figure class="text-card pillar-card" aria-hidden="true" style="--r:-3deg;--d:-0.05"><video data-src="/media/bg/walk-cycle.mp4" muted loop playsinline preload="none"></video></figure>
+      </article>
+      <article class="pillar">
+        <div class="pillar-copy rv">
+          <h3>Possibility</h3>
+          <p>When the cost of making something drops, the number of stories that can be told goes up. We want the next generation to start out with more possible than the last.</p>
+        </div>
+        <figure class="text-card pillar-card" aria-hidden="true" style="--r:2.5deg;--d:0.06"><img src="/media/bg/by-piano.jpg" alt="" loading="lazy" decoding="async"></figure>
+      </article>
     </div>
 
-    <div class="sequence">
-      <h3 class="sequence-title rv">What we've built, and what's next</h3>
-      <div class="steps">
-        <div class="step rv"><p class="step-tag">Done</p><h4>Hand-drawn studio</h4><p>A 2D animation studio built on traditional craft.</p></div>
-        <div class="step rv"><p class="step-tag">Done</p><h4>Flicker</h4><p>Our first tool: AI in-betweening for 2D animators.</p></div>
-        <div class="step rv"><p class="step-tag">Done</p><h4>A Reel Racket</h4><p>Our first original short.</p></div>
-        <div class="step rv"><p class="step-tag">Next</p><h4>More tools and films</h4><p>A full suite of AI tools for 2D production, plus series and features.</p></div>
-        <div class="step rv"><p class="step-tag">Future</p><h4>Beyond the screen</h4><p>Characters as AI entities, and animated worlds brought into physical space through robotics.</p></div>
-      </div>
-    </div>
-
-    <div class="mission-sign rv">
-      <p>This is only the start of what <span>animation</span> can be.</p>
+    <div class="seq">
+      <p class="pics rv">
+        <span class="pl">We started with <span class="pic"><video data-src="/media/bg/piano-play.mp4" muted loop playsinline preload="none"></video></span> a pencil.</span>
+        <span class="pl">We made <span class="pic"><video data-src="/media/bg/piano-closeup.mp4" muted loop playsinline preload="none"></video></span> a film.</span>
+        <span class="pl">We built <span class="pic"><video data-src="/media/bg/walk-cycle.mp4" muted loop playsinline preload="none" style="object-position: 15% 40%"></video></span> a tool.</span>
+        <span class="pl pl-next">Next<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i><i>.</i><i>.</i></span></span>
+      </p>
+      <p class="seq-sign">This is only the start of what <span>animation</span> can be.</p>
     </div>
   </div>
 </section>
@@ -537,25 +582,28 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
   <div class="chapter-inner">
     <div class="contact-grid">
       <div class="rv">
-        <p class="contact-lede">Animators, investors, collaborators: if you care about <em>what animation could become,</em> we'd like to hear from you.</p>
+<p class="contact-lede">Animators, investors, collaborators: if you care about <em>what animation could become,</em> we'd like to hear from you.</p>
         <div class="ct">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
           <span>Sydney, Australia</span>
         </div>
       </div>
-      <form class="c-form rv" onsubmit="handleSubmit(event)">
-        <div class="c-row">
-          <div><label for="name">Name</label><input type="text" id="name" placeholder="Your name" required></div>
-          <div><label for="email">Email</label><input type="email" id="email" placeholder="you@example.com" required></div>
-        </div>
-        <div><label for="topic">I'm reaching out as</label>
-          <select id="topic"><option>An animator</option><option>An investor</option><option>A collaborator</option><option>Something else</option></select>
-        </div>
-        <div><label for="message">Message</label><textarea id="message" placeholder="What's on your mind?" required></textarea></div>
-        <div class="hp-field" aria-hidden="true"><label for="company">Company</label><input type="text" id="company" name="company" tabindex="-1" autocomplete="off"></div>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        <button type="submit" class="btn btn-gold" style="align-self:flex-start">Send message</button>
-      </form>
+      <div class="form-wrap">
+        <figure class="text-card form-card" aria-hidden="true" style="--r:5deg;--d:0.05"><img src="/media/bg/stool-friend.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <form class="c-form rv" onsubmit="handleSubmit(event)">
+          <div class="c-row">
+            <div><label for="name">Name</label><input type="text" id="name" placeholder="Your name" required></div>
+            <div><label for="email">Email</label><input type="email" id="email" placeholder="you@example.com" required></div>
+          </div>
+          <div><label for="topic">I'm reaching out as</label>
+            <select id="topic"><option>An animator</option><option>An investor</option><option>A collaborator</option><option>Something else</option></select>
+          </div>
+          <div><label for="message">Message</label><textarea id="message" placeholder="What's on your mind?" required></textarea></div>
+          <div class="hp-field" aria-hidden="true"><label for="company">Company</label><input type="text" id="company" name="company" tabindex="-1" autocomplete="off"></div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-gold" style="align-self:flex-start">Send message</button>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -580,6 +628,38 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
 <script>
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.6));
+
+// Text cards: fade in, drift slightly, and only play loops while on screen
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = [...document.querySelectorAll('.text-card')];
+  const active = new Set();
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const c = e.target, v = c.querySelector('video');
+    if (e.isIntersecting) {
+      active.add(c); c.classList.add('shown');
+      if (v) { if (!v.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); }
+    } else {
+      active.delete(c);
+      if (v) v.pause();
+    }
+  }), { rootMargin: '120px 0px' });
+  cards.forEach(c => io.observe(c));
+  if (reduce) return;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const vh = innerHeight;
+    active.forEach(c => {
+      const r = c.parentElement.getBoundingClientRect();
+      const offset = (r.top + r.height / 2) - vh / 2;
+      c.style.setProperty('--py', (offset * parseFloat(c.style.getPropertyValue('--d'))).toFixed(1) + 'px');
+    });
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
 
 // Reveal on scroll
 const obs = new IntersectionObserver((entries) => {
@@ -680,6 +760,16 @@ async function handleSubmit(e) {
   }
   setTimeout(() => { btn.textContent = original; btn.style.background = ''; btn.disabled = false; status.textContent = ''; }, 4000);
 }
+
+/* "What we've built": only load and play the tiny clips while they're on screen */
+(() => {
+  const vids = document.querySelectorAll('.seq video[data-src]');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: '150px' });
+  vids.forEach(v => io.observe(v));
+})();
 </script>
 </body>
 </html>
