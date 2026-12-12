@@ -463,7 +463,7 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
 
 <!-- ======================= 01 · INTRO ======================= -->
 <section class="intro" id="intro">
-  <video id="introVideo" autoplay muted loop playsinline preload="auto" poster="/media/reel-racket-poster.jpg">
+  <video controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback id="introVideo" autoplay muted loop playsinline preload="auto" poster="/media/reel-racket-poster.jpg">
     <source src="/media/reel-racket-bg.mp4" type="video/mp4">
   </video>
 
@@ -492,7 +492,7 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
       <div class="flicker-feature">
         <div class="reel-frame rv">
           <div class="sprockets t"></div>
-          <video autoplay muted loop playsinline preload="metadata" poster="/media/flicker-showcase-poster.jpg">
+          <video controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback autoplay muted loop playsinline preload="metadata" poster="/media/flicker-showcase-poster.jpg">
             <source src="/media/flicker-showcase.mp4" type="video/mp4">
           </video>
           <div class="sprockets b"></div>
@@ -554,7 +554,7 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
           <h3>Technology</h3>
           <p>We build tools that serve the artist and never replace them. They're tested on our own productions first, then put in the hands of every artist who wants them.</p>
         </div>
-        <figure class="text-card pillar-card" aria-hidden="true" style="--r:-3deg;--d:-0.05"><video data-src="/media/bg/walk-cycle.mp4" muted loop playsinline preload="none"></video></figure>
+        <figure class="text-card pillar-card" aria-hidden="true" style="--r:-3deg;--d:-0.05"><video controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback data-src="/media/bg/walk-cycle.mp4" muted loop playsinline preload="none"></video></figure>
       </article>
       <article class="pillar">
         <div class="pillar-copy rv">
@@ -567,9 +567,9 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
 
     <div class="seq">
       <p class="pics rv">
-        <span class="pl">We started with <span class="pic"><video data-src="/media/bg/piano-play.mp4" muted loop playsinline preload="none"></video></span> a pencil.</span>
-        <span class="pl">We made <span class="pic"><video data-src="/media/bg/piano-closeup.mp4" muted loop playsinline preload="none"></video></span> a film.</span>
-        <span class="pl">We built <span class="pic"><video data-src="/media/bg/walk-cycle.mp4" muted loop playsinline preload="none" style="object-position: 15% 40%"></video></span> a tool.</span>
+        <span class="pl">We started with <span class="pic"><video controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback data-src="/media/bg/piano-play.mp4" muted loop playsinline preload="none"></video></span> a pencil.</span>
+        <span class="pl">We made <span class="pic"><video controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback data-src="/media/bg/piano-closeup.mp4" muted loop playsinline preload="none"></video></span> a film.</span>
+        <span class="pl">We built <span class="pic"><video controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback data-src="/media/bg/walk-cycle.mp4" muted loop playsinline preload="none" style="object-position: 15% 40%"></video></span> a tool.</span>
         <span class="pl pl-next">Next<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i><i>.</i><i>.</i></span></span>
       </p>
       <p class="seq-sign">This is only the start of what <span>animation</span> can be.</p>
@@ -622,7 +622,7 @@ footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: fle
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player">
   <button aria-label="Close" id="lbClose">×</button>
-  <div><video id="lbVideo" controls playsinline poster="/media/reel-racket-poster.jpg"></video><p id="lbTitle"></p></div>
+  <div><video controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback id="lbVideo" controls playsinline poster="/media/reel-racket-poster.jpg"></video><p id="lbTitle"></p></div>
 </div>
 
 <script>
@@ -769,6 +769,20 @@ async function handleSubmit(e) {
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
   }), { rootMargin: '150px' });
   vids.forEach(v => io.observe(v));
+})();
+
+/* No downloading: hide the browser's save/download options on every video and
+   block right-click "Save video as" and dragging a video out of the page. */
+(() => {
+  const lock = v => {
+    v.setAttribute('controlslist', 'nodownload noremoteplayback noplaybackrate');
+    v.disablePictureInPicture = true;
+    v.disableRemotePlayback = true;
+  };
+  document.querySelectorAll('video').forEach(lock);
+  const onVideo = e => e.target.closest && e.target.closest('video, .pic, .text-card, .short, .lightbox, .intro');
+  document.addEventListener('contextmenu', e => { if (onVideo(e)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (onVideo(e)) e.preventDefault(); });
 })();
 </script>
 </body>
